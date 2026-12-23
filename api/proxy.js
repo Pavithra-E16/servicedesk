@@ -4,16 +4,20 @@ const BACKEND = "http://150.241.246.34:8500";
 
 export default async function handler(req, res) {
   try {
+    const url = new URL(req.url, "http://localhost");
+    const path = url.searchParams.get("path") || "";
+    url.searchParams.delete("path");
+    const qs = url.searchParams.toString();
+    const target = `${BACKEND}/api/${path}${qs ? "?" + qs : ""}`;
+
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     const body = chunks.length ? Buffer.concat(chunks) : undefined;
 
     const headers = { ...req.headers };
-    delete headers.host;
-    delete headers["content-length"];
-    delete headers.connection;
+    for (const h of ["host", "content-length", "connection"]) delete headers[h];
 
-    const upstream = await fetch(BACKEND + req.url, {
+    const upstream = await fetch(target, {
       method: req.method,
       headers,
       body: ["GET", "HEAD"].includes(req.method) ? undefined : body,
