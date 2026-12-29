@@ -1,6 +1,6 @@
-// API base URL for each environment. The backend runs under the /sconex-service-desk context path
-// and is served over https at this domain, so the Vercel (https) site can call it directly.
-const BACKEND = "https://cvvrsrailway-api-dev.sconexsoft.com/sconex-service-desk/api";
+// API base URL for each environment. The backend runs under the /sconex-service-desk context path.
+// servicedesk.sconexsoft.com is the allowed origin (http and https) in the backend CORS list.
+const BACKEND = "https://servicedesk.sconexsoft.com/sconex-service-desk/api";
 
 export const API_BASE_URLS = {
   development: BACKEND,
